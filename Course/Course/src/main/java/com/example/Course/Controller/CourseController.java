@@ -44,7 +44,10 @@ public class CourseController {
         return courseService.getAll();
     }
 
-
+    @GetMapping("{courseId}")
+    public Optional<Course> getById(@PathVariable Long courseId){
+        return courseRepository.findById(courseId);
+    }
 
     @PostMapping("/{courseId}/enroll/{userId}")
     public ResponseEntity<String> enroll(
@@ -71,3 +74,4 @@ public class CourseController {
         );
     }
 }
+
